@@ -134,5 +134,13 @@
   "html-css-bootstrap-freelancer": {
     "video": "/media/html-css-bootstrap-freelancer.mp4",
     "image": "/media/html-css-bootstrap-freelancer.webp"
+  },
+  "gantt_storm2.0": {
+    "video": "/media/gantt_storm2.0.mp4",
+    "image": "/media/gantt_storm2.0.webp"
+  },
+  "9dot_storm2.0": {
+    "video": "/media/9dot_storm2.0.mp4",
+    "image": "/media/9dot_storm2.0.webp"
   }
 }
