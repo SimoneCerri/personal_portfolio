@@ -1,1 +1,138 @@
-{}
+{
+  "vue-currency-converter": {
+    "video": "/media/vue-currency-converter.mp4",
+    "image": "/media/vue-currency-converter.webp"
+  },
+  "vue-boolzapp": {
+    "video": "/media/vue-boolzapp.mp4",
+    "image": "/media/vue-boolzapp.webp"
+  },
+  "js-campominato-grid": {
+    "video": "/media/js-campominato-grid.mp4",
+    "image": "/media/js-campominato-grid.webp"
+  },
+  "wedding_salon": {
+    "video": "/media/wedding_salon.mp4",
+    "image": "/media/wedding_salon.webp"
+  },
+  "dodo": {
+    "video": "/media/dodo.mp4",
+    "image": "/media/dodo.webp"
+  },
+  "landing-page-service": {
+    "video": "/media/landing-page-service.mp4",
+    "image": "/media/landing-page-service.webp"
+  },
+  "js-advent-calendar": {
+    "video": "/media/js-advent-calendar.mp4",
+    "image": "/media/js-advent-calendar.webp"
+  },
+  "vue-pokedex": {
+    "video": "/media/vue-pokedex.mp4",
+    "image": "/media/vue-pokedex.webp"
+  },
+  "proj-html-vuejs": {
+    "video": "/media/proj-html-vuejs.mp4",
+    "image": "/media/proj-html-vuejs.webp"
+  },
+  "vite-boolflix": {
+    "video": "/media/vite-boolflix.mp4",
+    "image": "/media/vite-boolflix.webp"
+  },
+  "vite-boolando": {
+    "video": "/media/vite-boolando.mp4",
+    "image": "/media/vite-boolando.webp"
+  },
+  "vite-hello-world": {
+    "video": "/media/vite-hello-world.mp4",
+    "image": "/media/vite-hello-world.webp"
+  },
+  "vue-email-list": {
+    "video": "/media/vue-email-list.mp4",
+    "image": "/media/vue-email-list.webp"
+  },
+  "vue-todolist": {
+    "video": "/media/vue-todolist.mp4",
+    "image": "/media/vue-todolist.webp"
+  },
+  "vue-slider": {
+    "video": "/media/vue-slider.mp4",
+    "image": "/media/vue-slider.webp"
+  },
+  "js-our-team": {
+    "video": "/media/js-our-team.mp4",
+    "image": "/media/js-our-team.webp"
+  },
+  "js-array-carousel": {
+    "video": "/media/js-array-carousel.mp4",
+    "image": "/media/js-array-carousel.webp"
+  },
+  "js-mail-dadi": {
+    "video": "/media/js-mail-dadi.mp4",
+    "image": "/media/js-mail-dadi.webp"
+  },
+  "js-fizzbuzz": {
+    "video": "/media/js-fizzbuzz.mp4",
+    "image": "/media/js-fizzbuzz.webp"
+  },
+  "js-biglietto-treno-form": {
+    "video": "/media/js-biglietto-treno-form.mp4",
+    "image": "/media/js-biglietto-treno-form.webp"
+  },
+  "html-css-bootstrap-dashboard": {
+    "video": "/media/html-css-bootstrap-dashboard.mp4",
+    "image": "/media/html-css-bootstrap-dashboard.webp"
+  },
+  "html-css-boolzapp": {
+    "video": "/media/html-css-boolzapp.mp4",
+    "image": "/media/html-css-boolzapp.webp"
+  },
+  "htmlcss-responsive-layout": {
+    "video": "/media/htmlcss-responsive-layout.mp4",
+    "image": "/media/htmlcss-responsive-layout.webp"
+  },
+  "html-css-resp-wannabe": {
+    "video": "/media/html-css-resp-wannabe.mp4",
+    "image": "/media/html-css-resp-wannabe.webp"
+  },
+  "htmlcss-dropbox": {
+    "video": "/media/htmlcss-dropbox.mp4",
+    "image": "/media/htmlcss-dropbox.webp"
+  },
+  "html-css-zoom": {
+    "video": "/media/html-css-zoom.mp4",
+    "image": "/media/html-css-zoom.webp"
+  },
+  "html-css-boolando": {
+    "video": "/media/html-css-boolando.mp4",
+    "image": "/media/html-css-boolando.webp"
+  },
+  "htmlcss-discord": {
+    "video": "/media/htmlcss-discord.mp4",
+    "image": "/media/htmlcss-discord.webp"
+  },
+  "html-css-toboolist": {
+    "video": "/media/html-css-toboolist.mp4",
+    "image": "/media/html-css-toboolist.webp"
+  },
+  "htmlcss-struttura-discord": {
+    "video": "/media/htmlcss-struttura-discord.mp4",
+    "image": "/media/htmlcss-struttura-discord.webp"
+  },
+  "html-css-booleaner": {
+    "video": "/media/html-css-booleaner.mp4",
+    "image": "/media/html-css-booleaner.webp"
+  },
+  "html-london-trip": {
+    "video": "/media/html-london-trip.mp4",
+    "image": "/media/html-london-trip.webp"
+  },
+  "CodingChallenge": {
+    "video": "/media/CodingChallenge.mp4",
+    "image": "/media/CodingChallenge.webp"
+  },
+  "html-css-bootstrap-freelancer": {
+    "video": "/media/html-css-bootstrap-freelancer.mp4",
+    "image": "/media/html-css-bootstrap-freelancer.webp"
+  }
+}
