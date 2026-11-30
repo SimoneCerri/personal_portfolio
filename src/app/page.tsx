@@ -1,69 +1,40 @@
-import Image from "next/image";
+const links = [
+  { label: "github", href: "https://github.com/SimoneCerri" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/simone-cerri-5b6146b2/" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex w-full max-w-3xl flex-1 flex-col items-center justify-between bg-white px-16 py-32 sm:items-start dark:bg-black">
-        <Image
-          className="h-5 w-[100px] dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl leading-10 font-semibold tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+    <main className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 px-4 py-24 sm:px-8">
+      <p className="text-signal text-xs tracking-[0.3em] uppercase">
+        <span className="border-signal bg-void/60 border px-2 py-1">signal lost</span>
+      </p>
+
+      <h1 className="font-display text-signal flicker text-[clamp(3rem,10vw,7rem)] leading-[0.9] [text-shadow:var(--text-shadow-glow)]">
+        &lt;Simone_Cerri/&gt;
+        <span aria-hidden className="caret">
+          &nbsp;
+        </span>
+      </h1>
+
+      <div className="text-muted max-w-xl space-y-2 text-base leading-relaxed">
+        <p>&gt; full_stack_developer --backend --integrations</p>
+        <p>&gt; transmission in progress. the archive opens before the end of the year.</p>
+      </div>
+
+      <nav aria-label="Profiles" className="flex flex-wrap gap-3">
+        {links.map((link) => (
           <a
-            className="bg-foreground text-background flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 transition-colors hover:bg-[#383838] md:w-[158px] dark:hover:bg-[#ccc]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            key={link.href}
+            href={link.href}
             target="_blank"
             rel="noopener noreferrer"
+            className="border-line bg-ash/80 text-bone hover:border-signal hover:text-signal border px-4 py-2 text-sm transition-[color,border-color,box-shadow] hover:shadow-[var(--shadow-glow)]"
           >
-            <Image
-              className="h-[14px] w-4 dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            ./{link.label}
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] md:w-[158px] dark:border-white/[.145] dark:hover:bg-[#1a1a1a]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        ))}
+      </nav>
+    </main>
   );
 }
