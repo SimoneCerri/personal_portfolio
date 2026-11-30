@@ -143,29 +143,29 @@
     "video": "/media/9dot_storm2.0.mp4",
     "image": "/media/9dot_storm2.0.webp"
   },
-  "php-badwords": {
-    "video": "/media/php-badwords.mp4",
-    "image": "/media/php-badwords.webp"
+  "php-oop-1": {
+    "video": "/media/php-oop-1.mp4",
+    "image": "/media/php-oop-1.webp"
   },
   "php-dischi-json": {
     "video": "/media/php-dischi-json.mp4",
     "image": "/media/php-dischi-json.webp"
   },
-  "php-hotel": {
-    "video": "/media/php-hotel.mp4",
-    "image": "/media/php-hotel.webp"
-  },
   "php-iscrizione-newsletter": {
     "video": "/media/php-iscrizione-newsletter.mp4",
     "image": "/media/php-iscrizione-newsletter.webp"
   },
-  "php-oop-1": {
-    "video": "/media/php-oop-1.mp4",
-    "image": "/media/php-oop-1.webp"
+  "php-hotel": {
+    "video": "/media/php-hotel.mp4",
+    "image": "/media/php-hotel.webp"
   },
   "php-snacks-b1": {
     "video": "/media/php-snacks-b1.mp4",
     "image": "/media/php-snacks-b1.webp"
+  },
+  "php-badwords": {
+    "video": "/media/php-badwords.mp4",
+    "image": "/media/php-badwords.webp"
   },
   "db-gestore-eventi": {
     "image": "/media/db-gestore-eventi.webp"
@@ -178,5 +178,53 @@
   },
   "db-university": {
     "image": "/media/db-university.webp"
+  },
+  "full-stack-ticket-platform": {
+    "video": "/media/full-stack-ticket-platform.mp4",
+    "image": "/media/full-stack-ticket-platform.webp"
+  },
+  "laravel-warehouse": {
+    "video": "/media/laravel-warehouse.mp4",
+    "image": "/media/laravel-warehouse.webp"
+  },
+  "laravel-api": {
+    "video": "/media/laravel-api.mp4",
+    "image": "/media/laravel-api.webp"
+  },
+  "laravel-migration-seeder": {
+    "video": "/media/laravel-migration-seeder.mp4",
+    "image": "/media/laravel-migration-seeder.webp"
+  },
+  "vite-boolfolio": {
+    "video": "/media/vite-boolfolio.mp4",
+    "image": "/media/vite-boolfolio.webp"
+  },
+  "project-rpg-front": {
+    "video": "/media/project-rpg-front.mp4",
+    "image": "/media/project-rpg-front.webp"
+  },
+  "laravel-many-to-many": {
+    "video": "/media/laravel-many-to-many.mp4",
+    "image": "/media/laravel-many-to-many.webp"
+  },
+  "laravel-one-to-many": {
+    "video": "/media/laravel-one-to-many.mp4",
+    "image": "/media/laravel-one-to-many.webp"
+  },
+  "laravel-auth": {
+    "video": "/media/laravel-auth.mp4",
+    "image": "/media/laravel-auth.webp"
+  },
+  "laravel-model-controller": {
+    "video": "/media/laravel-model-controller.mp4",
+    "image": "/media/laravel-model-controller.webp"
+  },
+  "laravel-comics": {
+    "video": "/media/laravel-comics.mp4",
+    "image": "/media/laravel-comics.webp"
+  },
+  "laravel-primi-passi": {
+    "video": "/media/laravel-primi-passi.mp4",
+    "image": "/media/laravel-primi-passi.webp"
   }
 }
