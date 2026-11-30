@@ -6,7 +6,16 @@
     "description": "Laravel 10 project initialised with Breeze authentication and Sanctum, intended as the backend of a project called 4MB. It contains only the default auth scaffolding, a profile controller and the default users migration; no domain models, routes or API endpoints were added.",
     "type": "empty",
     "tier": "exercise",
-    "stack": ["PHP", "Laravel", "Laravel Breeze", "Sanctum", "Blade", "Vite", "Bootstrap", "Sass"],
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Laravel Breeze",
+      "Sanctum",
+      "Blade",
+      "Vite",
+      "Bootstrap",
+      "Sass"
+    ],
     "features": [
       "Breeze login/register/password reset scaffolding",
       "Profile edit/delete routes",
@@ -40,7 +49,10 @@
     "description": "Static mobile-style page for a fictional e-scooter sharing app ('Taking Booleaners from A to B'), listing nearby scooters with distance and battery level plus booking and lights buttons. Built in plain HTML and CSS as the Boolean bootcamp admission coding challenge in October 2023.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS"],
+    "stack": [
+      "HTML",
+      "CSS"
+    ],
     "features": [
       "List of nearby scooters with street and distance",
       "Battery charge indicators",
@@ -59,7 +71,10 @@
     "description": "First database exercise: designing a single table to store used cars listed by a dealership. The README documents each column with its SQL type, nullability and defaults, plus sample rows in Markdown tables.",
     "type": "database",
     "tier": "exercise",
-    "stack": ["SQL", "MySQL"],
+    "stack": [
+      "SQL",
+      "MySQL"
+    ],
     "features": [
       "Column list with SQL types and constraints (BIGINT, DECIMAL, VARCHAR, YEAR)",
       "Defaults and nullability decisions per field",
@@ -78,7 +93,12 @@
     "description": "Database design for an event management platform with users, roles, events, tags, locations and bookings, drawn as an ER diagram in draw.io. Includes about 20 MySQL queries run against a provided dataset, each checked against the expected row count (WHERE filters, date/time functions, GROUP BY, JOINs).",
     "type": "database",
     "tier": "exercise",
-    "stack": ["SQL", "MySQL", "phpMyAdmin", "draw.io"],
+    "stack": [
+      "SQL",
+      "MySQL",
+      "phpMyAdmin",
+      "draw.io"
+    ],
     "features": [
       "ER diagram with roles, events, tags, locations and bookings",
       "Queries using ADDTIME/TIME/DATE functions",
@@ -98,7 +118,11 @@
     "description": "A second attempt (March 2025) at the event manager database exercise: new ER diagram and the same set of MySQL queries, with short notes on the SQL functions used (LIKE patterns, DATE/TIME, ADDTIME). Despite the name it contains no Laravel code.",
     "type": "database",
     "tier": "exercise",
-    "stack": ["SQL", "MySQL", "draw.io"],
+    "stack": [
+      "SQL",
+      "MySQL",
+      "draw.io"
+    ],
     "features": [
       "Redrawn ER diagram (diagram.png)",
       "Event queries with date/time extraction",
@@ -117,7 +141,11 @@
     "description": "ER design for a small social platform with users, posts, media and likes, plus 10 MySQL queries over a provided dataset. The queries cover LEFT JOINs, GROUP BY with COUNT DISTINCT, age calculation with TIMESTAMPDIFF and JSON functions on post tags.",
     "type": "database",
     "tier": "exercise",
-    "stack": ["SQL", "MySQL", "draw.io"],
+    "stack": [
+      "SQL",
+      "MySQL",
+      "draw.io"
+    ],
     "features": [
       "ER diagram for users, posts, media and likes",
       "Posts without likes via LEFT JOIN / IS NULL",
@@ -137,7 +165,12 @@
     "description": "Database model for a university (departments, degree programmes, courses, teachers, exam sessions, students and grades) drawn in draw.io. Two query files cover basic SELECT filters and a follow-up set with GROUP BY and JOINs on the provided dataset.",
     "type": "database",
     "tier": "exercise",
-    "stack": ["SQL", "MySQL", "phpMyAdmin", "draw.io"],
+    "stack": [
+      "SQL",
+      "MySQL",
+      "phpMyAdmin",
+      "draw.io"
+    ],
     "features": [
       "ER schema with many-to-many exam/student relation storing grades",
       "Filtering queries on dates and credits",
@@ -157,7 +190,15 @@
     "description": "Production landing page for DODO, a door-to-door consulting service for home buying and interior design, built for a real client and deployed on Netlify. Written as a Vue 3 + Vite single page with Bootstrap, it includes a custom about-us carousel, a mascot entry animation, a cookie consent banner and SEO meta tags via @vueuse/head.",
     "type": "landing-page",
     "tier": "featured-candidate",
-    "stack": ["Vue 3", "Vite", "Bootstrap", "Font Awesome", "@vueuse/head", "CSS", "Netlify"],
+    "stack": [
+      "Vue 3",
+      "Vite",
+      "Bootstrap",
+      "Font Awesome",
+      "@vueuse/head",
+      "CSS",
+      "Netlify"
+    ],
     "features": [
       "Custom 3-card team carousel with prev/next and side previews",
       "Responsive images with srcset/WebP and fetchpriority hints",
@@ -209,7 +250,11 @@
     "description": "Static clone of a Zalando-style fashion e-commerce page with header categories and a product grid. Product cards show discount and sustainability badges, old and new prices, and swap to a second image on hover.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "Font Awesome"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "Font Awesome"
+    ],
     "features": [
       "Product grid with discount and 'Sostenibilità' badges",
       "Image swap on hover",
@@ -229,7 +274,11 @@
     "description": "Static blog article page reproduced from a Penpot design, about Tim Berners-Lee's manifesto for the web. Practises typography, image captions and article layout in HTML and CSS.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "Penpot"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "Penpot"
+    ],
     "features": [
       "Article layout with header, byline and captioned photos",
       "Built from a Penpot design file"
@@ -247,7 +296,11 @@
     "description": "Static HTML/CSS reproduction of the WhatsApp Web interface with a contact list, notification banner and chat panel. It is the layout step before the interactive Vue version of the same exercise.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "Penpot"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "Penpot"
+    ],
     "features": [
       "Two-column chat layout (contacts and conversation)",
       "Contact list with avatars, last message and time",
@@ -266,7 +319,11 @@
     "description": "Admin dashboard for a school built with Bootstrap 5: sidebar navigation, upcoming classes, to-do list, statistics and FAQ sections. Includes a 'new student' form using Bootstrap's validation styles.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "Bootstrap"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "Bootstrap"
+    ],
     "features": [
       "Sidebar and top navbar with profile dropdown",
       "Cards for classes, to-dos and stats",
@@ -286,7 +343,11 @@
     "description": "Reproduction of the Start Bootstrap 'Freelancer' portfolio theme using Bootstrap 5 grid, navbar and utilities. Includes portfolio grid, about and contact sections with responsive breakpoints.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "Bootstrap"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "Bootstrap"
+    ],
     "features": [
       "Responsive navbar and hero",
       "Portfolio image grid",
@@ -306,8 +367,12 @@
     "description": "Contains a single screenshot of the completed CSS Diner game, a tutorial for practising CSS selectors. There is no code.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["CSS"],
-    "features": ["Proof of completing the CSS Diner selector levels"],
+    "stack": [
+      "CSS"
+    ],
+    "features": [
+      "Proof of completing the CSS Diner selector levels"
+    ],
     "date": "2024-01-24",
     "group": false,
     "preview": "none",
@@ -321,8 +386,13 @@
     "description": "Two screenshots showing completion of Flexbox Froggy and a Flexbox tower-defense game, both used to practise CSS flexbox. There is no code.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["CSS"],
-    "features": ["Proof of completing Flexbox Froggy", "Proof of completing Flexbox Defense"],
+    "stack": [
+      "CSS"
+    ],
+    "features": [
+      "Proof of completing Flexbox Froggy",
+      "Proof of completing Flexbox Defense"
+    ],
     "date": "2024-01-17",
     "group": false,
     "preview": "none",
@@ -336,8 +406,14 @@
     "description": "Small responsive landing page for 'Boolean Academy' built from a starter kit, with feature blocks (at home, online, etc.) and SVG illustrations. Practises media queries and layout changes between mobile and desktop.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "CSS"],
-    "features": ["Mobile-first layout with media queries", "Feature blocks with SVG icons"],
+    "stack": [
+      "HTML",
+      "CSS"
+    ],
+    "features": [
+      "Mobile-first layout with media queries",
+      "Feature blocks with SVG icons"
+    ],
     "date": "2024-01-31",
     "group": false,
     "preview": "static",
@@ -351,7 +427,11 @@
     "description": "Static to-do list interface reproduced from a Penpot design, with task groups (Today, Upcoming), category labels and checked/unchecked states. Layout only, no JavaScript.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "Penpot"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "Penpot"
+    ],
     "features": [
       "Task list grouped by Today / Upcoming",
       "Category tags per task",
@@ -370,8 +450,14 @@
     "description": "Static mock of a Zoom meeting in gallery/speaker view, with a grid of participant tiles. Practises CSS layout for repeated tiles.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS"],
-    "features": ["Grid of participant tiles", "Speaker view toggle label (static)"],
+    "stack": [
+      "HTML",
+      "CSS"
+    ],
+    "features": [
+      "Grid of participant tiles",
+      "Speaker view toggle label (static)"
+    ],
     "date": "2024-01-24",
     "group": false,
     "preview": "static",
@@ -385,8 +471,14 @@
     "description": "One of the first bootcamp pages: a plain HTML page about a trip to London with an expenses table, a to-do list and photos. Practises tables, lists and images without CSS.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML"],
-    "features": ["Expenses table with total row", "Checklist of things to do", "Photo section"],
+    "stack": [
+      "HTML"
+    ],
+    "features": [
+      "Expenses table with total row",
+      "Checklist of things to do",
+      "Photo section"
+    ],
     "date": "2024-01-12",
     "group": false,
     "preview": "static",
@@ -400,7 +492,10 @@
     "description": "Static reproduction of the Discord homepage (Italian version) with navbar, hero section, alternating feature rows and footer with social links. Practises flexbox layout and positioning of SVG illustrations.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS"],
+    "stack": [
+      "HTML",
+      "CSS"
+    ],
     "features": [
       "Hero with background illustration and CTA buttons",
       "Alternating image/text feature sections",
@@ -419,7 +514,11 @@
     "description": "Static reproduction of the Dropbox business homepage built from a Penpot design, with a navbar, feature sections and a joke pricing table. A bonus page in /bonus extends the layout.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "Penpot"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "Penpot"
+    ],
     "features": [
       "Navbar and hero section",
       "Feature rows with product screenshots",
@@ -439,8 +538,12 @@
     "description": "First Git/GitHub test repo with a single 'Hello World' HTML file.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML"],
-    "features": ["Single HTML page used to practise commits"],
+    "stack": [
+      "HTML"
+    ],
+    "features": [
+      "Single HTML page used to practise commits"
+    ],
     "date": "2024-01-11",
     "group": false,
     "preview": "none",
@@ -454,7 +557,10 @@
     "description": "Responsive landing page for a fictional planning app with navbar, hero with app store buttons, features, testimonials and about sections. Practises responsive breakpoints with media queries.",
     "type": "landing-page",
     "tier": "exercise",
-    "stack": ["HTML", "CSS"],
+    "stack": [
+      "HTML",
+      "CSS"
+    ],
     "features": [
       "Hero with phone mockup and app store CTAs",
       "Features and planning sections",
@@ -474,7 +580,10 @@
     "description": "A first semantic HTML skeleton of the Discord landing page: header with logo, links and login button, plus a hero section filled with placeholder text. Practised basic page structure and CSS layout.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "CSS"],
+    "stack": [
+      "HTML",
+      "CSS"
+    ],
     "features": [
       "Header with logo, nav links and login button",
       "Hero section with placeholder copy",
@@ -493,7 +602,10 @@
     "description": "A written exercise turning an everyday task (buying a birthday present on Amazon) into step-by-step instructions with IF conditions. Practised algorithmic thinking and pseudocode before writing real code.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["Markdown", "Pseudocode"],
+    "stack": [
+      "Markdown",
+      "Pseudocode"
+    ],
     "features": [
       "Problem statement and context",
       "Numbered steps with IF/ELSE branches",
@@ -512,7 +624,12 @@
     "description": "An advent calendar page whose 24 day boxes plus a special day 25 are generated with JavaScript and laid out in a responsive Bootstrap-style grid with themed icons. Practised DOM creation in loops and responsive layout.",
     "type": "web-app",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Bootstrap"
+    ],
     "features": [
       "24 calendar boxes generated dynamically",
       "Rotating Christmas icons per day",
@@ -532,7 +649,11 @@
     "description": "An image slider built from an array of five images, with markup generated by a loop and template literals. Previous/next buttons change the active image by toggling a CSS class.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "JavaScript"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "features": [
       "Slides generated from an array",
       "Prev/next arrow navigation",
@@ -551,7 +672,10 @@
     "description": "A script that asks for distance and passenger age with prompt() and calculates the ticket price at 0.21 €/km, with 20% off for minors and 40% off for over-65s. Practised variables, conditionals and number formatting.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "JavaScript"],
+    "stack": [
+      "HTML",
+      "JavaScript"
+    ],
     "features": [
       "Price per km calculation",
       "Age-based discounts",
@@ -570,7 +694,11 @@
     "description": "A form version of the train ticket calculator: the user enters name, distance and age group, and the page renders a ticket with the discounted price, a random carriage number and a random CP code. Includes a reset button for the inputs.",
     "type": "web-app",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "JavaScript"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "features": [
       "Form with name, distance and age-group select",
       "Discount rules for minors and over-65s",
@@ -590,7 +718,11 @@
     "description": "A browser minesweeper variant: the player picks a difficulty, a numbered grid is generated, and 16 unique random 'magic mushrooms' are hidden in it. Clicking a safe cell scores a point, clicking a mushroom ends the game.",
     "type": "game",
     "tier": "project",
-    "stack": ["HTML", "CSS", "JavaScript"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "features": [
       "Easy / Medium / Hard grid sizes",
       "16 unique random bombs per game",
@@ -610,7 +742,11 @@
     "description": "The classic FizzBuzz from 1 to 100, printed to the console and also rendered as styled boxes in the DOM, with a different style for numbers, Fizz, Buzz and FizzBuzz. Practised loops, the modulo operator and DOM append.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "JavaScript"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "features": [
       "Loop 1–100 with modulo checks",
       "Boxes appended to the DOM",
@@ -629,7 +765,10 @@
     "description": "Seven short JavaScript drills, each in its own folder: comparing numbers and words, summing user inputs, checking a guest list, filtering odd numbers into an array, cubes of N numbers and summing the digits of a number.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "JavaScript"],
+    "stack": [
+      "HTML",
+      "JavaScript"
+    ],
     "features": [
       "7 separate mini-programs",
       "prompt() input and console output",
@@ -648,7 +787,9 @@
     "description": "Solutions to five Codewars katas in one file: comparing two score arrays, finding the shortest word, reversing words of five or more letters, checking array membership and detecting pangrams. Practised string and array methods.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["JavaScript"],
+    "stack": [
+      "JavaScript"
+    ],
     "features": [
       "5 Codewars kata solutions",
       "String manipulation",
@@ -667,7 +808,11 @@
     "description": "Two small programs on one page: an input that checks whether an email is in an allowed list, and a dice roll between the player and the computer that declares the winner. Practised arrays, loops and Math.random.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "JavaScript"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "features": [
       "Email whitelist check from an input",
       "Random 1–6 dice roll for player and computer",
@@ -686,7 +831,11 @@
     "description": "Renders team members from an array of objects (name, role, photo) into the page as cards with real images. Practised iterating arrays of objects and building DOM content from data.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "JavaScript"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "features": [
       "Team data stored as an array of objects",
       "Console log of every member",
@@ -705,7 +854,11 @@
     "description": "Two function exercises: a palindrome checker for a word typed by the user, and an odd-or-even game against the computer where both pick a number from 1 to 5. Practised writing and reusing functions.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "CSS", "JavaScript"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "features": [
       "Palindrome check function",
       "Odd/even choice and number input",
@@ -724,7 +877,11 @@
     "description": "Nine short drills on ES6 features: splitting an array of cars by fuel type, capitalising strings, filtering animals and people, finding the lightest bike with destructuring, randomising football team stats and summing vegetable weights.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "JavaScript", "ES6"],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "ES6"
+    ],
     "features": [
       "filter / map / forEach on arrays of objects",
       "Destructuring and template literals",
@@ -744,8 +901,15 @@
     "description": "First-day JavaScript exercises on declaring variables and constants, reassigning values and simple arithmetic, with results printed to the console.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["HTML", "JavaScript"],
-    "features": ["let vs const", "Basic arithmetic", "Console output"],
+    "stack": [
+      "HTML",
+      "JavaScript"
+    ],
+    "features": [
+      "let vs const",
+      "Basic arithmetic",
+      "Console output"
+    ],
     "date": "2024-02-16",
     "group": false,
     "preview": "none",
@@ -759,7 +923,15 @@
     "description": "A responsive landing page for a fictional online coding course ('CodeCircus'), with promo banner, navigation, hero, stats, course sections and a vertical Swiper slider. Built with Vite, Google Fonts, Normalize.css and Open Graph meta tags.",
     "type": "landing-page",
     "tier": "project",
-    "stack": ["HTML", "CSS", "JavaScript", "Vite", "Swiper", "Google Fonts", "Normalize.css"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vite",
+      "Swiper",
+      "Google Fonts",
+      "Normalize.css"
+    ],
     "features": [
       "Responsive multi-section layout",
       "Vertical looping Swiper slider",
@@ -813,7 +985,16 @@
     "description": "First step of the portfolio back office: Laravel Breeze authentication, an admin layout and a resource controller for full CRUD on a Project model, with slug generation, image upload and validation through form requests.",
     "type": "full-stack",
     "tier": "exercise",
-    "stack": ["PHP", "Laravel 10", "MySQL", "Blade", "Laravel Breeze", "Bootstrap", "Sass", "Vite"],
+    "stack": [
+      "PHP",
+      "Laravel 10",
+      "MySQL",
+      "Blade",
+      "Laravel Breeze",
+      "Bootstrap",
+      "Sass",
+      "Vite"
+    ],
     "features": [
       "Login/registration with Breeze",
       "Admin Project CRUD",
@@ -833,7 +1014,14 @@
     "description": "A re-creation of the DC Comics site in Laravel Blade: a shared layout with header and footer partials, around ten static section pages, and a comics list plus detail page read from a config file. Practised Blade templating, routing and Sass.",
     "type": "layout-clone",
     "tier": "exercise",
-    "stack": ["PHP", "Laravel 10", "Blade", "Sass", "Bootstrap", "Vite"],
+    "stack": [
+      "PHP",
+      "Laravel 10",
+      "Blade",
+      "Sass",
+      "Bootstrap",
+      "Vite"
+    ],
     "features": [
       "Blade layout with header/footer partials",
       "Comics list from config/comics.php",
@@ -853,7 +1041,14 @@
     "description": "Follow-up to laravel-comics that moves the comics into a MySQL table with a migration and seeder, and starts a resource ComicController. Only the index view works; create, store, edit, update and destroy are empty stubs.",
     "type": "full-stack",
     "tier": "exercise",
-    "stack": ["PHP", "Laravel 10", "MySQL", "Blade", "Sass", "Vite"],
+    "stack": [
+      "PHP",
+      "Laravel 10",
+      "MySQL",
+      "Blade",
+      "Sass",
+      "Vite"
+    ],
     "features": [
       "Comics migration and seeder",
       "Resource route and controller scaffold",
@@ -903,7 +1098,15 @@
     "description": "A Laravel page listing trains departing from today onwards, read from a trains table created by a migration (company, stations, times, code, carriages, on-time and cancelled flags). The data is generated with a FakerPHP seeder.",
     "type": "full-stack",
     "tier": "exercise",
-    "stack": ["PHP", "Laravel 10", "MySQL", "Blade", "Bootstrap", "Sass", "FakerPHP"],
+    "stack": [
+      "PHP",
+      "Laravel 10",
+      "MySQL",
+      "Blade",
+      "Bootstrap",
+      "Sass",
+      "FakerPHP"
+    ],
     "features": [
       "trains migration with status flags",
       "Train model and guest controller",
@@ -923,7 +1126,14 @@
     "description": "First database interaction with Laravel's ORM: a Movie model reads an imported movies table and a PageController passes the records to a Blade view that shows them as cards.",
     "type": "full-stack",
     "tier": "exercise",
-    "stack": ["PHP", "Laravel 10", "MySQL", "Blade", "Bootstrap", "Sass"],
+    "stack": [
+      "PHP",
+      "Laravel 10",
+      "MySQL",
+      "Blade",
+      "Bootstrap",
+      "Sass"
+    ],
     "features": [
       "Movie model mapped to an existing table",
       "Guests/PageController index",
@@ -972,7 +1182,12 @@
     "description": "First Laravel project: replaces the welcome view with a custom home page, passes data from routes into Blade views and adds several pages linked from a header menu with route().",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["PHP", "Laravel 10", "Blade", "Vite"],
+    "stack": [
+      "PHP",
+      "Laravel 10",
+      "Blade",
+      "Vite"
+    ],
     "features": [
       "Custom home route and view",
       "Data passed to Blade",
@@ -1022,7 +1237,11 @@
     "description": "Small PHP form that takes a paragraph and a word to censor via GET, then prints the paragraph with that word replaced by asterisks. Practised reading query parameters, string functions (strpos, str_replace, strtolower) and including files.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["PHP", "HTML", "Bootstrap"],
+    "stack": [
+      "PHP",
+      "HTML",
+      "Bootstrap"
+    ],
     "features": [
       "GET form with paragraph and word to censor",
       "Case-insensitive match and replacement with ***",
@@ -1041,7 +1260,15 @@
     "description": "Web app that reads a list of music albums from a JSON file on the server through a small PHP endpoint, and renders it on the front end with Vue (CDN) and Axios. Practised building a minimal PHP JSON API and fetching from it on the client.",
     "type": "web-app",
     "tier": "exercise",
-    "stack": ["PHP", "Vue 3", "Axios", "JavaScript", "HTML", "CSS", "JSON"],
+    "stack": [
+      "PHP",
+      "Vue 3",
+      "Axios",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "JSON"
+    ],
     "features": [
       "api.php serves dischi.json with a JSON content-type header",
       "Vue front end fetches the list with Axios",
@@ -1060,7 +1287,11 @@
     "description": "PHP page that prints a hardcoded array of hotels (name, description, parking, rating, distance from centre) in a Bootstrap table. Practised associative arrays, loops in templates and GET-based filtering.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["PHP", "HTML", "Bootstrap"],
+    "stack": [
+      "PHP",
+      "HTML",
+      "Bootstrap"
+    ],
     "features": [
       "Hotels rendered from a PHP array into a table",
       "GET form to filter hotels with parking"
@@ -1078,7 +1309,11 @@
     "description": "Multi-page PHP site with a newsletter sign-up form that validates the email and shows a success or error alert, then redirects to a thank-you page. Logic is moved into a helpers file and layout split into reusable header, head and footer partials.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["PHP", "HTML", "Bootstrap"],
+    "stack": [
+      "PHP",
+      "HTML",
+      "Bootstrap"
+    ],
     "features": [
       "Email validation helper returning alert class and message",
       "Success/danger Bootstrap alerts",
@@ -1098,7 +1333,12 @@
     "description": "PHP page that lists movies and TV shows as Bootstrap cards, built from a small class hierarchy: Production as the base class, Movie and TVShow as subclasses, plus a Genre class. Practised classes, inheritance, constructor property promotion and separating models from data.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["PHP", "OOP", "HTML", "Bootstrap"],
+    "stack": [
+      "PHP",
+      "OOP",
+      "HTML",
+      "Bootstrap"
+    ],
     "features": [
       "Production base class extended by Movie and TVShow",
       "Genre model composed into productions",
@@ -1118,7 +1358,10 @@
     "description": "Two short PHP warm-ups: printing basketball match results from an array of games, and validating name, email and age submitted through a GET form. Practised arrays, loops and simple validation.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["PHP", "HTML"],
+    "stack": [
+      "PHP",
+      "HTML"
+    ],
     "features": [
       "Match results printed from an associative array",
       "GET form validation of name length, email '@' and numeric age"
@@ -1136,7 +1379,13 @@
     "description": "Bootcamp midterm project: a recreation of an animation studio landing page at 1920x1080, built with Vue 3 and Vite. The page is split into header, main and footer component trees, with reusable Button, CardWithInfo, CardImage and Logo components fed by data arrays and props.",
     "type": "layout-clone",
     "tier": "project",
-    "stack": ["Vue 3", "Vite", "JavaScript", "HTML", "CSS"],
+    "stack": [
+      "Vue 3",
+      "Vite",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
     "features": [
       "Component tree split into header, main and footer subcomponents",
       "Reusable card and button components driven by props and v-for",
@@ -1156,8 +1405,15 @@
     "description": "Laravel 10 project intended as the API back end for the Boolgard RPG character app. In its current state it is only the framework scaffold (preset, default migrations, Sanctum), with no custom models, migrations or API routes.",
     "type": "empty",
     "tier": "exercise",
-    "stack": ["PHP", "Laravel", "Bootstrap", "Vite"],
-    "features": ["Default Laravel scaffold with pacificdev preset"],
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Bootstrap",
+      "Vite"
+    ],
+    "features": [
+      "Default Laravel scaffold with pacificdev preset"
+    ],
     "date": "2024-06-05",
     "group": true,
     "preview": "none",
@@ -1171,7 +1427,15 @@
     "description": "Vue 3 front end for a fantasy RPG character app called Boolgard. The splash page has a looping video background, opt-in background music with a mute toggle, blur-in animations and a mouse-driven parallax on trees, logo and Join button. Vue Router pages for home, characters, about and contacts are scaffolded; the characters page fetches a list from a Laravel API.",
     "type": "web-app",
     "tier": "project",
-    "stack": ["Vue 3", "Vite", "Vue Router", "Axios", "Bootstrap", "Sass", "Swiper"],
+    "stack": [
+      "Vue 3",
+      "Vite",
+      "Vue Router",
+      "Axios",
+      "Bootstrap",
+      "Sass",
+      "Swiper"
+    ],
     "features": [
       "Mouse-move parallax effect on layered splash-page images",
       "Background video plus play/mute music controls",
@@ -1191,8 +1455,13 @@
     "description": "The GitHub profile README: an animated header GIF, social links, soft skills, hobbies and a quote card.",
     "type": "empty",
     "tier": "exercise",
-    "stack": ["Markdown"],
-    "features": ["Animated header GIF", "Skill icons and quote widget"],
+    "stack": [
+      "Markdown"
+    ],
+    "features": [
+      "Animated header GIF",
+      "Skill icons and quote widget"
+    ],
     "date": "2024-07-17",
     "group": false,
     "preview": "none",
@@ -1206,7 +1475,15 @@
     "description": "Vue 3 + Vite version of the Boolando fashion e-commerce layout. Product data comes from a json-server REST API through Axios and a reactive store, and is rendered as product cards with discount and sustainability badges. Clicking a card opens a detail modal via emitted events.",
     "type": "web-app",
     "tier": "project",
-    "stack": ["Vue 3", "Vite", "Axios", "json-server", "Sass", "Bootstrap", "Font Awesome"],
+    "stack": [
+      "Vue 3",
+      "Vite",
+      "Axios",
+      "json-server",
+      "Sass",
+      "Bootstrap",
+      "Font Awesome"
+    ],
     "features": [
       "Products loaded with Axios from a json-server mock API",
       "Shared reactive store for app state",
@@ -1226,7 +1503,14 @@
     "description": "Netflix-style search app built with Vue 3 and Vite that queries the TMDB API for both movies and TV series at once. Results show the poster, original title, a language flag and the rating converted to a 5-star scale, with 'no results' messages for each category.",
     "type": "web-app",
     "tier": "project",
-    "stack": ["Vue 3", "Vite", "Axios", "TMDB API", "REST API", "flag-icons"],
+    "stack": [
+      "Vue 3",
+      "Vite",
+      "Axios",
+      "TMDB API",
+      "REST API",
+      "flag-icons"
+    ],
     "features": [
       "Parallel TMDB search for movies and TV shows",
       "Vote average converted to a 1–5 star display",
@@ -1246,7 +1530,15 @@
     "description": "Vue 3 SPA that serves as the public front office of a Laravel portfolio back end. It fetches projects from a REST API, shows them as cards and on single-project pages, and posts a contact form to the API. It practised Vue Router, consuming a custom API and handling 404s.",
     "type": "web-app",
     "tier": "project",
-    "stack": ["Vue 3", "Vite", "Vue Router", "Axios", "Bootstrap", "Font Awesome", "REST API"],
+    "stack": [
+      "Vue 3",
+      "Vite",
+      "Vue Router",
+      "Axios",
+      "Bootstrap",
+      "Font Awesome",
+      "REST API"
+    ],
     "features": [
       "Project list and single-project pages fed by the Laravel API",
       "Contact form that POSTs to /api/contacts",
@@ -1266,8 +1558,14 @@
     "description": "First Vue 3 project scaffolded with Vite, with a single test component. Practised setting up a Vite toolchain and single-file components.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["Vue 3", "Vite"],
-    "features": ["Vite scaffold", "First single-file component"],
+    "stack": [
+      "Vue 3",
+      "Vite"
+    ],
+    "features": [
+      "Vite scaffold",
+      "First single-file component"
+    ],
     "date": "2024-03-21",
     "group": false,
     "preview": "vite",
@@ -1281,7 +1579,12 @@
     "description": "WhatsApp Web clone built with Vue 3 (CDN), extending the earlier static html-css-boolzapp layout with working logic. You can open contact chats, send messages that get an automatic reply after 1.5 seconds, search contacts by name and delete messages from a dropdown menu.",
     "type": "web-app",
     "tier": "project",
-    "stack": ["Vue 3", "JavaScript", "HTML", "CSS"],
+    "stack": [
+      "Vue 3",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
     "features": [
       "Contact list with live name search",
       "Open a chat and send messages",
@@ -1333,7 +1636,13 @@
     "description": "Vue (CDN) page that calls the Boolean random-email API ten times with Axios and shows the addresses only once all ten have arrived. Practised async calls and rendering a list.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["Vue 3", "Axios", "JavaScript", "HTML", "CSS"],
+    "stack": [
+      "Vue 3",
+      "Axios",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
     "features": [
       "10 calls to an external random-email API",
       "List shown only when all results are in"
@@ -1351,7 +1660,11 @@
     "description": "First Vue.js playground page covering interpolation, v-model, event handling with modifiers (such as ctrl+click), counters and a first global component.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["Vue 3", "JavaScript", "HTML"],
+    "stack": [
+      "Vue 3",
+      "JavaScript",
+      "HTML"
+    ],
     "features": [
       "Interpolation and v-model bindings",
       "Click events with key modifiers",
@@ -1370,7 +1683,12 @@
     "description": "Image carousel rebuilt with Vue (CDN) from an earlier plain-JavaScript version. It shows a large image with title and text, clickable thumbnails, a 3-second autoplay and pause on hover.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["Vue 3", "JavaScript", "HTML", "CSS"],
+    "stack": [
+      "Vue 3",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
     "features": [
       "Previous/next navigation",
       "Clickable thumbnails",
@@ -1390,7 +1708,12 @@
     "description": "To-do list built with Vue (CDN) where each task is an object with text and done status. Tasks can be added with a button or the Enter key, marked done (shown struck through) and removed, with an error message for invalid input.",
     "type": "exercise",
     "tier": "exercise",
-    "stack": ["Vue 3", "JavaScript", "HTML", "CSS"],
+    "stack": [
+      "Vue 3",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
     "features": [
       "Add task via button or Enter",
       "Toggle done state with strike-through",
@@ -1410,7 +1733,15 @@
     "description": "Vue 3 + Vite Pokédex that searches Pokémon by name through PokéAPI and shows the sprite and base stats. Found Pokémon can be caught (saved) or released, and the collection is kept in localStorage so it survives a page refresh.",
     "type": "web-app",
     "tier": "project",
-    "stack": ["Vue 3", "Vite", "Axios", "PokéAPI", "Bootstrap", "bootstrap-vue-3", "localStorage"],
+    "stack": [
+      "Vue 3",
+      "Vite",
+      "Axios",
+      "PokéAPI",
+      "Bootstrap",
+      "bootstrap-vue-3",
+      "localStorage"
+    ],
     "features": [
       "Search Pokémon by name via PokéAPI (async/await)",
       "Detail view with image and stats",
@@ -1430,7 +1761,13 @@
     "description": "Single-page marketing site for an Italian wedding-planning business called 'Spoiler, Ti Sposo!', built with Vue 3 and Bootstrap. Sections are hero, services, photo gallery with hover zoom, testimonials and a contact form, using a custom handwritten font, brand logos and fade-in animations.",
     "type": "landing-page",
     "tier": "featured-candidate",
-    "stack": ["Vue 3", "Vite", "Bootstrap", "CSS", "Composition API"],
+    "stack": [
+      "Vue 3",
+      "Vite",
+      "Bootstrap",
+      "CSS",
+      "Composition API"
+    ],
     "features": [
       "Hero section with brand font and fade-in animation",
       "Services cards with hover lift",
