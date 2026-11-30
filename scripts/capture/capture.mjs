@@ -11,7 +11,7 @@
 
 import { chromium } from "playwright";
 import { createServer } from "node:http";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -26,6 +26,12 @@ let MAX_SECONDS = 16;
 
 const recipesFile = path.join(import.meta.dirname, "recipes.mjs");
 const { recipes = {} } = fs.existsSync(recipesFile) ? await import(`file://${recipesFile}`) : {};
+// Laravel apps run as local servers; their recipes live in a separate file.
+const laravelFile = path.join(import.meta.dirname, "recipes-laravel.mjs");
+if (fs.existsSync(laravelFile)) {
+  const { laravelRecipes = {} } = await import(`file://${laravelFile}`);
+  Object.assign(recipes, laravelRecipes);
+}
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((pairs, value, index, all) => {
@@ -194,7 +200,7 @@ async function defaultTour(h) {
   await h.sleep(600);
 }
 
-function encode(webm, slug) {
+function encode(webm, slug, maxSeconds = MAX_SECONDS) {
   const mp4 = path.join(OUT_DIR, `${slug}.mp4`);
   execFileSync("ffmpeg", [
     "-y",
@@ -205,7 +211,7 @@ function encode(webm, slug) {
     "-i",
     webm,
     "-t",
-    String(MAX_SECONDS),
+    String(maxSeconds),
     "-vf",
     "scale=960:-2,fps=24",
     "-c:v",
@@ -244,7 +250,35 @@ function poster(png, slug) {
 async function capture(browser, project) {
   const recipe = recipes[project.slug];
   let server = null;
-  let origin = args.url;
+  // Recipe options: `url` = record an app already running there (e.g. a local Laravel server),
+  // `php` = serve the repo (or a subfolder name) with PHP's built-in server, `max` = video length.
+  const maxSeconds = recipe?.max ?? MAX_SECONDS;
+  let origin = recipe?.url ?? args.url;
+  let phpServer = null;
+  if (!origin && recipe?.php) {
+    const port = 8100 + Math.floor(Math.random() * 800);
+    const docRoot = path.join(args.repos, project.slug, recipe.php === true ? "" : recipe.php);
+    phpServer = spawn(
+      process.env.PHP_BIN ?? "php",
+      [
+        // Hide notices/deprecations (old exercises on a new PHP): they would show local paths on screen.
+        "-d",
+        "display_errors=0",
+        "-d",
+        "error_reporting=0",
+        "-S",
+        `127.0.0.1:${port}`,
+        "-t",
+        docRoot,
+      ],
+      {
+        cwd: docRoot,
+        stdio: "ignore",
+      },
+    );
+    await sleep(1200);
+    origin = `http://127.0.0.1:${port}`;
+  }
   if (!origin) {
     server = await serve(findRoot(path.join(args.repos, project.slug), project.preview));
     origin = `http://127.0.0.1:${server.address().port}`;
@@ -281,15 +315,16 @@ async function capture(browser, project) {
     poster(png, project.slug);
 
     const run = recipes[project.slug] ?? defaultTour;
-    await Promise.race([run(helpers(page, origin)), sleep((MAX_SECONDS + 4) * 1000)]);
+    await Promise.race([run(helpers(page, origin)), sleep((maxSeconds + 4) * 1000)]);
     await sleep(400);
   } finally {
     await context.close();
     server?.close();
+    phpServer?.kill();
   }
 
   const webm = fs.readdirSync(tmp).find((f) => f.endsWith(".webm"));
-  encode(path.join(tmp, webm), project.slug);
+  encode(path.join(tmp, webm), project.slug, maxSeconds);
   fs.rmSync(tmp, { recursive: true, force: true });
   return { video: `/media/${project.slug}.mp4`, image: `/media/${project.slug}.webp` };
 }
@@ -298,7 +333,11 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {};
 const targets = CATALOG.filter(
   (p) =>
-    (p.preview === "static" || p.preview === "vite" || (args.url && only)) &&
+    (p.preview === "static" ||
+      p.preview === "vite" ||
+      recipes[p.slug]?.url ||
+      recipes[p.slug]?.php ||
+      (args.url && only)) &&
     !SKIP.has(p.slug) &&
     (!only || only.has(p.slug)),
 ).sort((a, b) => b.date.localeCompare(a.date));

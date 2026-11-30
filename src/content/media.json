@@ -142,5 +142,29 @@
   "9dot_storm2.0": {
     "video": "/media/9dot_storm2.0.mp4",
     "image": "/media/9dot_storm2.0.webp"
+  },
+  "php-badwords": {
+    "video": "/media/php-badwords.mp4",
+    "image": "/media/php-badwords.webp"
+  },
+  "php-dischi-json": {
+    "video": "/media/php-dischi-json.mp4",
+    "image": "/media/php-dischi-json.webp"
+  },
+  "php-hotel": {
+    "video": "/media/php-hotel.mp4",
+    "image": "/media/php-hotel.webp"
+  },
+  "php-iscrizione-newsletter": {
+    "video": "/media/php-iscrizione-newsletter.mp4",
+    "image": "/media/php-iscrizione-newsletter.webp"
+  },
+  "php-oop-1": {
+    "video": "/media/php-oop-1.mp4",
+    "image": "/media/php-oop-1.webp"
+  },
+  "php-snacks-b1": {
+    "video": "/media/php-snacks-b1.mp4",
+    "image": "/media/php-snacks-b1.webp"
   }
 }

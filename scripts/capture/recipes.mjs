@@ -602,4 +602,94 @@ export const recipes = {
     await h.type("#details", "Matrimonio a giugno, 120 ospiti.");
     await h.sleep(600);
   },
+
+  // ---- Plain PHP exercises, served with PHP's built-in server (php: true) ----
+
+  // Censor a word in a paragraph with a GET form and str_replace.
+  "php-badwords": Object.assign(
+    async (h) => {
+      await h.sleep(900);
+      await h.type('input[name="paragraph"]', "Debugging at night is fun until the bug wins again");
+      await h.type('input[name="censored"]', "bug");
+      await h.click('button[type="submit"]');
+      await h.sleep(1500);
+      await h.scroll("bottom", 1500);
+      await h.sleep(1200);
+    },
+    { php: true },
+  ),
+
+  // Vue front fetching a JSON "API" written in PHP: browse the album cards.
+  "php-dischi-json": Object.assign(
+    async (h) => {
+      await h.sleep(1500);
+      for (let i = 0; i < 6; i++) await h.hover("#app img, .card", { nth: i });
+      await h.scroll("bottom", 2500);
+      await h.sleep(600);
+      await h.scroll("top", 1500);
+      await h.sleep(800);
+    },
+    { php: true },
+  ),
+
+  // Hotel table rendered from a PHP array, with a "parking only" filter.
+  "php-hotel": Object.assign(
+    async (h) => {
+      await h.sleep(1200);
+      await h.hover("table tr", { nth: 2 });
+      await h.hover("table tr", { nth: 4 });
+      await h.click('button[name="park"]');
+      await h.sleep(1500);
+      await h.hover("table tr", { nth: 1 });
+      await h.scroll("bottom", 1500);
+      await h.sleep(1000);
+    },
+    { php: true },
+  ),
+
+  // Multi-page PHP site with shared layouts: subscribe to the newsletter, then visit the other pages.
+  "php-iscrizione-newsletter": Object.assign(
+    async (h) => {
+      await h.sleep(1000);
+      await h.type("#name", "Giulia Rossi");
+      await h.type("#email", "giulia.rossi@example.com");
+      await h.click('button[type="submit"]');
+      await h.sleep(1800);
+      await h.goto("/about.php");
+      await h.scroll("bottom", 1800);
+      await h.goto("/contacts.php");
+      await h.sleep(1500);
+    },
+    { php: true },
+  ),
+
+  // OOP in PHP: Movie / TVShow / Genre classes rendered as a catalog.
+  "php-oop-1": Object.assign(
+    async (h) => {
+      await h.sleep(1200);
+      for (let i = 0; i < 4; i++) await h.hover(".card, li, tr", { nth: i * 2 });
+      await h.scroll("bottom", 3000);
+      await h.sleep(800);
+      await h.scroll("top", 2000);
+      await h.sleep(800);
+    },
+    { php: true },
+  ),
+
+  // Small PHP snacks: form validation on name, email and age, then the second snack.
+  "php-snacks-b1": Object.assign(
+    async (h) => {
+      await h.sleep(900);
+      await h.type('input[name="name"]', "Simone");
+      await h.type('input[name="mail"]', "simone@example.com");
+      await h.type('input[name="age"]', "32");
+      await h.click('button[type="submit"]');
+      await h.sleep(1800);
+      await h.goto("/snack-2/index.php");
+      await h.sleep(1500);
+      await h.scroll("bottom", 1500);
+      await h.sleep(800);
+    },
+    { php: true, start: "/snack-1/index.php" },
+  ),
 };
