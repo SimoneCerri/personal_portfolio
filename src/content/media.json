@@ -166,5 +166,17 @@
   "php-snacks-b1": {
     "video": "/media/php-snacks-b1.mp4",
     "image": "/media/php-snacks-b1.webp"
+  },
+  "db-gestore-eventi": {
+    "image": "/media/db-gestore-eventi.webp"
+  },
+  "db-gestore-eventi-laravel": {
+    "image": "/media/db-gestore-eventi-laravel.webp"
+  },
+  "db-social-platform": {
+    "image": "/media/db-social-platform.webp"
+  },
+  "db-university": {
+    "image": "/media/db-university.webp"
   }
 }

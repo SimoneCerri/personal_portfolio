@@ -45,7 +45,10 @@ export function ProjectPreview({ project }: { project: Project }) {
         alt={`${project.title} screenshot`}
         fill
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        className="object-cover"
+        className={
+          // ER diagrams must be seen whole; screenshots fill the frame.
+          project.type === "database" ? "bg-bone object-contain p-2" : "object-cover object-top"
+        }
       />
     );
   }
