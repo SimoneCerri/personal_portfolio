@@ -97,6 +97,77 @@
   animation: blink 1s steps(1) infinite;
 }
 
+/* RGB-split glitch for the signature: bone and grey copies slice across the red text */
+@utility glitch {
+  position: relative;
+  display: inline-block;
+
+  &::before,
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    text-shadow: none;
+  }
+  &::before {
+    color: var(--color-bone);
+    transform: translateX(-2px);
+    clip-path: inset(0 0 100% 0);
+    animation: glitch-slice 3.2s infinite steps(1);
+  }
+  &::after {
+    color: var(--color-muted);
+    transform: translateX(3px);
+    clip-path: inset(100% 0 0 0);
+    animation: glitch-slice 2.7s infinite steps(1) reverse;
+  }
+}
+
+@keyframes glitch-slice {
+  0%,
+  86%,
+  100% {
+    clip-path: inset(100% 0 0 0);
+  }
+  88% {
+    clip-path: inset(10% 0 70% 0);
+  }
+  90% {
+    clip-path: inset(55% 0 20% 0);
+  }
+  92% {
+    clip-path: inset(30% 0 45% 0);
+  }
+  94% {
+    clip-path: inset(75% 0 5% 0);
+  }
+}
+
+/* Thin red line with a light pulse travelling across it */
+@utility signal-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-signal) 45%,
+    var(--color-bone) 50%,
+    var(--color-signal) 55%,
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: signal-travel 4s linear infinite;
+}
+
+@keyframes signal-travel {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
