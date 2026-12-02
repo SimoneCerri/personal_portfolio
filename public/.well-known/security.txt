@@ -1,0 +1,5 @@
+# Security contact for this portfolio (RFC 9116).
+# Please report vulnerabilities privately via LinkedIn.
+Contact: https://www.linkedin.com/in/simone-cerri-5b6146b2/
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: en, it
