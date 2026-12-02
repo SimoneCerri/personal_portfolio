@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Props = {
   user: string;
@@ -42,13 +42,17 @@ function CheckIcon() {
 }
 
 /**
- * Email link assembled in the browser, so the address never appears in the static HTML
- * that spam bots scrape. A small copy icon sits on its bottom-right corner; clicking it copies
- * the address and shows "copied to the clipboard".
+ * Email contact assembled in the browser, so the address never appears in the static HTML
+ * that spam bots scrape.
+ * - Clicking opens a small menu: Gmail, Outlook (web compose, new tab) or the default mail app.
+ *   Web compose works even when no mail app / mailto handler is configured (e.g. Brave).
+ * - A copy icon on the bottom-right corner copies the address and shows "copied to the clipboard".
  */
 export function EmailLink({ user, domain, variant = "link", label }: Props) {
   const [address, setAddress] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setAddress(`${user}@${domain}`), 0);
@@ -61,31 +65,90 @@ export function EmailLink({ user, domain, variant = "link", label }: Props) {
     return () => clearTimeout(timer);
   }, [copied]);
 
+  // Close the menu on outside click or Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   const copy = async () => {
     if (!address) return;
     try {
       await navigator.clipboard.writeText(address);
       setCopied(true);
     } catch {
-      /* clipboard blocked: the mailto link still works */
+      /* clipboard blocked: the menu options still work */
     }
   };
 
+  const to = address ? encodeURIComponent(address) : "";
+  const options = address
+    ? [
+        {
+          label: "gmail",
+          href: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}`,
+          external: true,
+        },
+        {
+          label: "outlook",
+          href: `https://outlook.live.com/mail/0/deeplink/compose?to=${to}`,
+          external: true,
+        },
+        { label: "default mail app", href: `mailto:${address}`, external: false },
+      ]
+    : [];
+
   const isButton = variant === "button";
   const text = label ?? (isButton ? "[ send an email ]" : "./email");
-  const linkClass = isButton
+  const triggerClass = isButton
     ? "bg-signal text-void hover:bg-bone inline-block px-5 py-3 text-sm font-bold transition-colors"
     : "text-muted hover:text-signal inline-block py-1 pr-3 text-sm transition-colors";
 
   return (
-    <span className="relative inline-block">
-      <a
-        href={address ? `mailto:${address}` : undefined}
-        className={`${linkClass} ${address ? "" : "pointer-events-none opacity-60"}`}
-        aria-label={address ? `Send an email to ${address}` : "Email"}
+    <span ref={rootRef} className="relative inline-block">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        disabled={!address}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className={`${triggerClass} cursor-pointer disabled:cursor-default disabled:opacity-60`}
       >
         {text}
-      </a>
+      </button>
+
+      {open && (
+        <span
+          role="menu"
+          className="border-signal bg-void absolute top-full left-0 z-20 mt-2 flex min-w-48 flex-col border py-1 text-left shadow-[var(--shadow-glow)]"
+        >
+          <span className="text-muted border-line border-b px-3 pt-1 pb-2 text-[11px]">
+            {address}
+          </span>
+          {options.map((option) => (
+            <a
+              key={option.label}
+              role="menuitem"
+              href={option.href}
+              target={option.external ? "_blank" : undefined}
+              rel={option.external ? "noopener noreferrer" : undefined}
+              onClick={() => setOpen(false)}
+              className="text-bone hover:bg-blood-dim hover:text-signal px-3 py-2 text-sm font-normal transition-colors"
+            >
+              ./{option.label} {option.external ? "↗" : ""}
+            </a>
+          ))}
+        </span>
+      )}
 
       {address && (
         <button
