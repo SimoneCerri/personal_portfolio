@@ -10,9 +10,41 @@ type Props = {
   label?: string;
 };
 
+function CopyIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className="size-3.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <rect x="9" y="9" width="11" height="11" rx="1.5" />
+      <path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className="size-3.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+    >
+      <path d="M5 12.5l4.5 4.5L19 7" />
+    </svg>
+  );
+}
+
 /**
  * Email link assembled in the browser, so the address never appears in the static HTML
- * that spam bots scrape. Includes a copy-to-clipboard button for people without a mail client.
+ * that spam bots scrape. A small copy icon sits on its bottom-right corner; clicking it copies
+ * the address and shows "copied to the clipboard".
  */
 export function EmailLink({ user, domain, variant = "link", label }: Props) {
   const [address, setAddress] = useState<string | null>(null);
@@ -23,25 +55,30 @@ export function EmailLink({ user, domain, variant = "link", label }: Props) {
     return () => clearTimeout(timer);
   }, [user, domain]);
 
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 1800);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
   const copy = async () => {
     if (!address) return;
     try {
       await navigator.clipboard.writeText(address);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
     } catch {
       /* clipboard blocked: the mailto link still works */
     }
   };
 
-  const text = label ?? (variant === "button" ? "[ send an email ]" : "./email");
-  const linkClass =
-    variant === "button"
-      ? "bg-signal text-void hover:bg-bone px-5 py-3 text-sm font-bold transition-colors"
-      : "text-muted hover:text-signal text-sm transition-colors";
+  const isButton = variant === "button";
+  const text = label ?? (isButton ? "[ send an email ]" : "./email");
+  const linkClass = isButton
+    ? "bg-signal text-void hover:bg-bone inline-block px-5 py-3 text-sm font-bold transition-colors"
+    : "text-muted hover:text-signal inline-block py-1 pr-3 text-sm transition-colors";
 
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="relative inline-block">
       <a
         href={address ? `mailto:${address}` : undefined}
         className={`${linkClass} ${address ? "" : "pointer-events-none opacity-60"}`}
@@ -49,16 +86,29 @@ export function EmailLink({ user, domain, variant = "link", label }: Props) {
       >
         {text}
       </a>
+
       {address && (
         <button
           type="button"
           onClick={copy}
-          className="text-muted hover:text-signal border-line hover:border-signal border px-2 py-1 text-xs transition-colors"
+          title="Copy email address"
           aria-label="Copy email address"
+          className={`border-line bg-void text-muted hover:border-signal hover:text-signal absolute grid place-items-center border transition-colors ${
+            isButton ? "-right-2.5 -bottom-2.5 size-7" : "-right-2 -bottom-1.5 size-5"
+          } ${copied ? "border-signal text-signal" : ""}`}
         >
-          {copied ? "copied ✓" : "copy"}
+          {copied ? <CheckIcon /> : <CopyIcon />}
         </button>
       )}
+
+      <span
+        role="status"
+        className={`border-signal bg-void text-bone pointer-events-none absolute top-full right-0 z-10 mt-4 border px-2 py-1 text-[11px] whitespace-nowrap shadow-[var(--shadow-glow)] transition-opacity duration-200 ${
+          copied ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {copied ? "copied to the clipboard" : ""}
+      </span>
     </span>
   );
 }

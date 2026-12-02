@@ -160,8 +160,7 @@ export default function Home() {
       >
         <SectionTitle id="contact">open_channel</SectionTitle>
         <p className="text-bone max-w-2xl leading-relaxed">{profile.availability}</p>
-        <div className="flex flex-wrap items-center gap-3">
-          <EmailLink user={profile.email.user} domain={profile.email.domain} variant="button" />
+        <div className="flex flex-wrap items-center gap-4">
           <a
             href={profile.links.linkedin}
             target="_blank"
@@ -170,6 +169,7 @@ export default function Home() {
           >
             ./linkedin ↗
           </a>
+          <EmailLink user={profile.email.user} domain={profile.email.domain} variant="button" />
           {cv && (
             <a
               href={cv}

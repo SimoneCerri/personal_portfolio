@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { EmailLink } from "@/components/email-link";
 import { education, experience, interests, languages, profile, skills } from "@/content/profile";
 import { cvUrl } from "@/lib/cv";
@@ -121,8 +120,7 @@ export default function AboutPage() {
           <span className="text-muted">&gt; </span>work_with_me
         </h2>
         <p className="text-bone max-w-2xl leading-relaxed">{profile.availability}</p>
-        <div className="flex flex-wrap items-center gap-3">
-          <EmailLink user={profile.email.user} domain={profile.email.domain} variant="button" />
+        <div className="flex flex-wrap items-center gap-4">
           <a
             href={profile.links.linkedin}
             target="_blank"
@@ -131,6 +129,7 @@ export default function AboutPage() {
           >
             ./linkedin ↗
           </a>
+          <EmailLink user={profile.email.user} domain={profile.email.domain} variant="button" />
           {cv && (
             <a
               href={cv}
@@ -140,12 +139,6 @@ export default function AboutPage() {
               ./download_cv ↓
             </a>
           )}
-          <Link
-            href="/projects"
-            className="border-line text-bone hover:border-signal hover:text-signal border px-5 py-3 text-sm transition-colors"
-          >
-            ./projects
-          </Link>
         </div>
       </section>
     </main>
