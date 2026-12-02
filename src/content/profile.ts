@@ -38,7 +38,7 @@ export const experience: ExperienceItem[] = [
     points: [
       "Refactored core PHP back-end logic and optimised high-volume MySQL queries on the internal ERP.",
       "Built an idempotent ETL pipeline to migrate and clean legacy inventory and operations data.",
-      "Engineered a real-time ERP ⇄ Odoo sync over XML-RPC with product auto-discovery and serial-number tracking.",
+      "Engineered the ERP ⇄ Odoo sync over XML-RPC (nightly scheduled jobs plus real-time updates) with product auto-discovery and serial-number tracking.",
       "Rebuilding the platform as Storm 2.0: Laravel 11, Inertia and React, with role-based access.",
       "Project manager for 6 months: milestones, cross-team commitments and external partners.",
     ],

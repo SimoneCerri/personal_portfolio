@@ -1449,7 +1449,7 @@
     "repo": "",
     "private": true,
     "title": "Storm 2.0 – Manufacturing ERP",
-    "description": "Enterprise resource planning system for an electronics manufacturer, rebuilt from a 2007 legacy platform. Laravel 11 back end with an Inertia + React front end: bills of materials with revisions and side-by-side diffs, where-used lookups, warehouse stock and inventory, role-based access, and a real-time sync bridge to Odoo. Work in progress.",
+    "description": "Enterprise resource planning system for an electronics manufacturer, rebuilt from a 2007 legacy platform. Laravel 11 back end with an Inertia + React front end: bills of materials with revisions and change highlighting, where-used lookups, warehouse stock and inventory, role-based access, and a sync bridge to Odoo (nightly jobs plus real-time updates). Work in progress.",
     "type": "full-stack",
     "tier": "featured-candidate",
     "stack": [
@@ -1464,10 +1464,10 @@
       "Vite"
     ],
     "features": [
-      "Bill of materials with revisions and side-by-side diff",
+      "Bill of materials with revisions and change highlighting",
       "Where-used lookup across products",
       "Warehouse stock and mass inventory updates with CSV export",
-      "Real-time Odoo sync with diagnostics and logs",
+      "Odoo sync (nightly jobs + real-time) with diagnostics and logs",
       "Role-based access control and user activation"
     ],
     "date": "2026-11-23",
