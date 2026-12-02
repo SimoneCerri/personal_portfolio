@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, VT323 } from "next/font/google";
 import { SignalBackground } from "@/components/signal-background";
 import { SignatureFooter } from "@/components/signature-footer";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${jetbrainsMono.variable} ${vt323.variable} h-full antialiased`}>
       <body id="top" className="flex min-h-full flex-col">
         <SignalBackground />
+        <SiteHeader />
         {children}
         <SignatureFooter />
         <div aria-hidden className="crt-overlay" />
