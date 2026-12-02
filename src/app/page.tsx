@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
+import { SignalStatus } from "@/components/signal-status";
 import { experience, profile, skills } from "@/content/profile";
 import { featuredProjects, projects } from "@/lib/projects";
 
@@ -20,9 +21,7 @@ export default function Home() {
     <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-28 px-4 pb-8 sm:px-8">
       {/* Hero */}
       <section className="flex min-h-[calc(100svh-4rem)] flex-col justify-center gap-8 py-16">
-        <p className="text-signal text-xs tracking-[0.3em] uppercase">
-          <span className="border-signal bg-void/60 border px-2 py-1">signal lost · found</span>
-        </p>
+        <SignalStatus />
 
         <h1 className="font-display text-signal flicker text-[clamp(3rem,10vw,7rem)] leading-[0.9] [text-shadow:var(--text-shadow-glow)]">
           &lt;Simone_Cerri/&gt;
