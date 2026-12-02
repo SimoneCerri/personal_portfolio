@@ -68,6 +68,16 @@ export const projects: Project[] = entries.map((entry) => ({
 
 export const featuredProjects = projects.filter((p) => p.tier === "featured-candidate");
 
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+/** Newer and older project in the list (newest first), for prev/next navigation. */
+export function getNeighbours(slug: string): { newer?: Project; older?: Project } {
+  const index = projects.findIndex((p) => p.slug === slug);
+  return { newer: projects[index - 1], older: projects[index + 1] };
+}
+
 /** Most used technologies, for the stack filter. */
 export function topStacks(limit = 12): string[] {
   const counts = new Map<string, number>();

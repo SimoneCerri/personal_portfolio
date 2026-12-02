@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProjectPreview } from "@/components/project-preview";
 import { TIER_LABEL, type Project } from "@/lib/project-types";
 
@@ -8,9 +9,13 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article className="group border-line bg-ash/90 hover:border-signal flex flex-col border backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-glow)]">
-      <div className="border-line relative aspect-video overflow-hidden border-b">
+      <Link
+        href={`/projects/${project.slug}`}
+        aria-label={`${project.title}: details`}
+        className="border-line relative block aspect-video overflow-hidden border-b"
+      >
         <ProjectPreview project={project} />
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="text-muted flex items-center justify-between text-[11px] tracking-widest uppercase">
@@ -24,7 +29,9 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
 
         <h3 className="text-bone group-hover:text-signal text-lg leading-snug font-bold transition-colors">
-          {project.title}
+          <Link href={`/projects/${project.slug}`} className="hover:underline">
+            {project.title}
+          </Link>
         </h3>
 
         <p className="text-muted line-clamp-3 text-sm leading-relaxed">{project.description}</p>
