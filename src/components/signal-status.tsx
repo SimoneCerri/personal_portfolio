@@ -8,19 +8,22 @@ type Phase = "searching" | "found" | "losing";
 const DOT_STEP = 450; // one more dot every 450 ms
 const SEARCH_CYCLES = 2; // ". .. ..." twice before the signal is found
 const FOUND_FOR = 2200;
-const LOSING_FOR = 700;
+const LOSING_FOR = 1100; // interference on "signal found" before it drops
+const RETURN_FOR = 450; // distortion settling on "signal lost"
 
 /**
- * Hero status badge: "signal lost" with dots loading one by one, then "signal found !",
- * then a blur/jitter interference back to "signal lost", in a loop.
+ * Hero status badge: "signal lost" with dots loading one by one, then "signal found",
+ * then RGB-split interference and blur as the signal drops back to "signal lost", in a loop.
  * With reduced motion it stays on a static "signal lost...".
  */
 export function SignalStatus() {
   const [phase, setPhase] = useState<Phase>("searching");
   const [dots, setDots] = useState(0);
+  const [returning, setReturning] = useState(false);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
+    let settle: ReturnType<typeof setTimeout>;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       timer = setTimeout(() => setDots(3), 0);
@@ -39,17 +42,25 @@ export function SignalStatus() {
         setPhase("found");
         timer = setTimeout(() => {
           setPhase("losing");
-          timer = setTimeout(search, LOSING_FOR);
+          timer = setTimeout(() => {
+            setReturning(true);
+            settle = setTimeout(() => setReturning(false), RETURN_FOR);
+            search();
+          }, LOSING_FOR);
         }, FOUND_FOR);
       }
     };
 
     timer = setTimeout(search, 0);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(settle);
+    };
   }, []);
 
   // "found" stays on screen while it breaks up, then "searching" starts again.
   const found = phase !== "searching";
+  const effect = phase === "losing" ? "signal-drop" : returning ? "signal-return" : "";
 
   return (
     <p className="text-xs tracking-[0.3em] uppercase">
@@ -60,10 +71,10 @@ export function SignalStatus() {
           found
             ? "border-bone bg-blood-dim/60 text-bone shadow-[var(--shadow-glow)]"
             : "border-signal bg-void/60 text-signal"
-        } ${phase === "losing" ? "signal-drop" : ""}`}
+        } ${effect}`}
       >
         {found ? (
-          "signal found !"
+          "signal found"
         ) : (
           <>
             signal lost

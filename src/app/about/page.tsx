@@ -12,8 +12,8 @@ export default function AboutPage() {
   return (
     <main className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col gap-20 px-4 py-16 sm:px-8">
       <header className="flex flex-col gap-6">
-        <p className="text-signal text-xs tracking-[0.3em] uppercase">
-          <span className="border-signal border px-2 py-1">whoami</span>
+        <p className="text-signal text-xs tracking-[0.15em]">
+          <span className="border-signal bg-void/60 border px-3 py-1">who_am_I</span>
         </p>
         <h1 className="font-display text-signal text-[clamp(2.5rem,8vw,5rem)] leading-none [text-shadow:var(--text-shadow-glow)]">
           ./about_me
