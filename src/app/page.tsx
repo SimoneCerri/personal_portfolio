@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
+import { EmailLink } from "@/components/email-link";
 import { SignalStatus } from "@/components/signal-status";
 import { experience, profile, skills } from "@/content/profile";
+import { cvUrl } from "@/lib/cv";
 import { featuredProjects, projects } from "@/lib/projects";
 
 function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
@@ -16,6 +18,7 @@ function SectionTitle({ id, children }: { id: string; children: React.ReactNode 
 export default function Home() {
   const featured = featuredProjects.slice(0, 6);
   const latest = experience[0];
+  const cv = cvUrl();
 
   return (
     <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-28 px-4 pb-8 sm:px-8">
@@ -71,6 +74,16 @@ export default function Home() {
           >
             ./linkedin ↗
           </a>
+          <EmailLink user={profile.email.user} domain={profile.email.domain} />
+          {cv && (
+            <a
+              href={cv}
+              download
+              className="text-muted hover:text-signal px-2 py-3 text-sm transition-colors"
+            >
+              ./cv.pdf ↓
+            </a>
+          )}
         </div>
       </section>
 
@@ -147,23 +160,25 @@ export default function Home() {
       >
         <SectionTitle id="contact">open_channel</SectionTitle>
         <p className="text-bone max-w-2xl leading-relaxed">{profile.availability}</p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <EmailLink user={profile.email.user} domain={profile.email.domain} variant="button" />
           <a
             href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-signal text-void hover:bg-bone px-5 py-3 text-sm font-bold transition-colors"
-          >
-            [ message me on linkedin ]
-          </a>
-          <a
-            href={profile.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
             className="border-line text-bone hover:border-signal hover:text-signal border px-5 py-3 text-sm transition-colors"
           >
-            ./github ↗
+            ./linkedin ↗
           </a>
+          {cv && (
+            <a
+              href={cv}
+              download
+              className="border-line text-bone hover:border-signal hover:text-signal border px-5 py-3 text-sm transition-colors"
+            >
+              ./download_cv ↓
+            </a>
+          )}
         </div>
       </section>
     </main>

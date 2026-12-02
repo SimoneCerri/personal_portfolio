@@ -17,6 +17,8 @@ export const profile = {
     github: "https://github.com/SimoneCerri",
     linkedin: "https://www.linkedin.com/in/simone-cerri-5b6146b2/",
   },
+  // Split on purpose: EmailLink joins it in the browser so it is not in the static HTML.
+  email: { user: "simone.cerri1994", domain: "gmail.com" },
 } as const;
 
 export type ExperienceItem = {

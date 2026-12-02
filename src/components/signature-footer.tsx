@@ -1,3 +1,6 @@
+import { EmailLink } from "@/components/email-link";
+import { profile } from "@/content/profile";
+
 const links = [
   { label: "github", href: "https://github.com/SimoneCerri" },
   { label: "linkedin", href: "https://www.linkedin.com/in/simone-cerri-5b6146b2/" },
@@ -40,6 +43,7 @@ export function SignatureFooter() {
               ./{link.label} ↗
             </a>
           ))}
+          <EmailLink user={profile.email.user} domain={profile.email.domain} />
           <a href="#top" className="text-muted hover:text-signal transition-colors">
             ./back_to_top ↑
           </a>

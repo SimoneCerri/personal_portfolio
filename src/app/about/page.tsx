@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EmailLink } from "@/components/email-link";
 import { education, experience, interests, languages, profile, skills } from "@/content/profile";
+import { cvUrl } from "@/lib/cv";
 
 export const metadata: Metadata = {
   title: "About · Simone Cerri",
@@ -9,10 +11,12 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const cv = cvUrl();
+
   return (
     <main className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col gap-20 px-4 py-16 sm:px-8">
       <header className="flex flex-col gap-6">
-        <p className="text-signal text-xs tracking-[0.15em]">
+        <p className="text-signal text-xs tracking-[0.3em] uppercase">
           <span className="border-signal bg-void/60 border px-3 py-1">who_am_I</span>
         </p>
         <h1 className="font-display text-signal text-[clamp(2.5rem,8vw,5rem)] leading-none [text-shadow:var(--text-shadow-glow)]">
@@ -117,15 +121,25 @@ export default function AboutPage() {
           <span className="text-muted">&gt; </span>work_with_me
         </h2>
         <p className="text-bone max-w-2xl leading-relaxed">{profile.availability}</p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <EmailLink user={profile.email.user} domain={profile.email.domain} variant="button" />
           <a
             href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-signal text-void hover:bg-bone px-5 py-3 text-sm font-bold transition-colors"
+            className="border-line text-bone hover:border-signal hover:text-signal border px-5 py-3 text-sm transition-colors"
           >
-            [ message me on linkedin ]
+            ./linkedin ↗
           </a>
+          {cv && (
+            <a
+              href={cv}
+              download
+              className="border-line text-bone hover:border-signal hover:text-signal border px-5 py-3 text-sm transition-colors"
+            >
+              ./download_cv ↓
+            </a>
+          )}
           <Link
             href="/projects"
             className="border-line text-bone hover:border-signal hover:text-signal border px-5 py-3 text-sm transition-colors"
